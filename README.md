@@ -1,3 +1,15 @@
+# Synthetic Image Forensics Atlas (DeepX)
+
+> An open-source academic research atlas and deterministic static-publishing pipeline covering AI-generated image detection, source attribution, deepfake detection, tampering localization, steganography, watermarking, and content provenance.
+
+## Overview (English)
+
+- **Public Static Portal (`web/`)**: React + TypeScript + Vite static site deployed to GitHub Pages with faceted filtering, venue/ranking badges, scholar/institution views, and geographic collaboration map.
+- **Deterministic Data & Validation Pipeline (`atlas/`)**: Multi-source ingestion (OpenAlex, Crossref, arXiv, Semantic Scholar, DBLP), evidence-based author identity deduplication, and strict publication gates (`python -m atlas.cli validate-public --strict`) enforced in CI alongside `ruff` and `pytest`.
+- **Security & Data Boundary**: The local review admin UI binds strictly to `127.0.0.1` with a random per-session token; raw scrape caches, secrets, and local SQLite state are excluded from public builds. See [SECURITY.md](SECURITY.md) for vulnerability reporting and [DATA_NOTICE.md](DATA_NOTICE.md) for metadata licensing.
+
+---
+
 # 生成图像取证研究图谱
 
 生成图像取证研究图谱（Synthetic Image Forensics Atlas）是一个中文学术地图，聚合 AI 生成图像检测、来源溯源、深度伪造、图像篡改定位、场景文本图像伪造、图像隐写分析、数字图像水印和内容凭证研究。公开站部署为纯静态 GitHub Pages，本地审核台负责采集、去重、核验与发布。
